@@ -23,7 +23,7 @@ A calm Nordic theme for Home Assistant. **Daylight** is soft, warm stone grey wi
 Home Assistant 2026.11 and newer has the Marketplace built in (it replaced HACS).
 
 1. Go to **Settings > Marketplace**.
-2. Search for **Nordslate**. If it isn't listed yet, choose **Add from link** and paste `https://github.com/YOUR-GITHUB-USER/Nordslate`. Select **Theme** if you're asked for the type.
+2. Search for **Nordslate**. If it isn't listed yet, choose **Add from link** and paste `https://github.com/sonkarlsen/Nordslate`. Select **Theme** if you're asked for the type.
 3. Install it.
 4. Open your **profile**, set **Theme** to *Nordslate* and **Mode** to *Auto*.
 
@@ -44,22 +44,21 @@ Copy `themes/nordslate.yaml` to `/config/themes/` and run the **Reload themes** 
 
 Nordslate uses [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk). If it isn't installed, the theme falls back to your system font and everything still works.
 
-The font isn't installed by the Marketplace, because a theme can only contain the theme file. It takes one extra step:
+A theme can only contain its theme file, so the font comes as a separate dashboard package: **[Nordslate Fonts](https://github.com/sonkarlsen/nordslate-fonts)**. It contains the font itself, so nothing is downloaded from the internet when the font loads.
 
-1. Copy `fonts/nordslate-fonts.js` to `/config/www/nordslate-fonts.js`. The file contains the font itself, so nothing is downloaded from the internet.
-2. Add it to `configuration.yaml`, then restart Home Assistant:
-
-   ```yaml
-   frontend:
-     extra_module_url:
-       - /local/nordslate-fonts.js
-   ```
-
-   You can add it as a dashboard resource instead (**Settings > Dashboards > three dots > Resources**, type *JavaScript module*). The font then loads on dashboards only, not on the Settings pages.
-
+1. Go to **Settings > Marketplace**, choose **Add from link** and paste `https://github.com/sonkarlsen/nordslate-fonts`. Select **Dashboard** if you're asked for the type.
+2. Install it. The Marketplace adds it as a dashboard resource automatically.
 3. Refresh the browser. In the companion app, use **Settings > Companion app > Debugging > Reset frontend cache**.
 
-The `fonts/woff2/` folder has the plain font files and `fonts/nordslate-fonts.css` if you prefer to serve them yourself.
+The font now loads on every dashboard. To use it on the Settings pages and in the sidebar too, add this to `configuration.yaml` and restart:
+
+```yaml
+frontend:
+  extra_module_url:
+    - /local/community/nordslate-fonts/nordslate-fonts.js
+```
+
+Prefer not to use the Marketplace? Copy `fonts/nordslate-fonts.js` from this repository to `/config/www/` and load it with `extra_module_url: - /local/nordslate-fonts.js` instead. The `fonts/woff2/` folder has the plain font files.
 
 ## Palette
 
