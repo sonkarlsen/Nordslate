@@ -1,0 +1,108 @@
+# Nordslate example: a sections dashboard with only built-in cards.
+# Paste into a new dashboard (three dots > Edit > Raw configuration editor) and replace the entity IDs.
+# With card-mod installed, tile cards for lights, switches and input booleans fill with lamplight when on.
+title: Home
+views:
+  - title: Home
+    path: home
+    icon: mdi:home-outline
+    theme: Nordslate
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Good evening
+            heading_style: title
+            badges:
+              - type: entity
+                entity: sensor.outdoor_temperature
+              - type: entity
+                entity: lock.front_door
+          - type: tile
+            entity: sensor.indoor_average_temperature
+            name: Inside
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: sensor.lights_on
+            name: Lights on
+            icon: mdi:lightbulb-group-outline
+            grid_options:
+              columns: 6
+          - type: heading
+            heading: Scenes
+            heading_style: subtitle
+          - type: button
+            entity: scene.evening
+            name: Evening
+            icon: mdi:weather-sunset
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.evening
+            grid_options:
+              columns: 3
+              rows: 2
+          - type: button
+            entity: scene.night
+            name: Night
+            icon: mdi:weather-night
+            show_state: false
+            tap_action:
+              action: perform-action
+              perform_action: scene.turn_on
+              target:
+                entity_id: scene.night
+            grid_options:
+              columns: 3
+              rows: 2
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Living room
+            heading_style: title
+          - type: tile
+            entity: light.living_room_ceiling
+            name: Ceiling lamp
+            features:
+              - type: light-brightness
+            grid_options:
+              columns: 12
+          - type: tile
+            entity: light.living_room_reading
+            name: Reading lamp
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: switch.living_room_tv
+            name: TV socket
+            icon: mdi:power-socket-eu
+            grid_options:
+              columns: 6
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Climate and safety
+            heading_style: title
+          - type: thermostat
+            entity: climate.heat_pump
+          - type: tile
+            entity: fan.ventilation
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: lock.front_door
+            grid_options:
+              columns: 6
+          - type: tile
+            entity: cover.garage_door
+            features:
+              - type: cover-open-close
+            grid_options:
+              columns: 12

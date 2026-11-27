@@ -1,0 +1,35 @@
+name: Bug report
+description: Something in Home Assistant looks wrong with Nordslate
+labels: [bug]
+body:
+  - type: input
+    id: ha_version
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.11.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Mode
+      options:
+        - Daylight (light)
+        - Evening (dark)
+        - Both
+    validations:
+      required: true
+  - type: input
+    id: card
+    attributes:
+      label: Card or page
+      description: For example a tile card, Mushroom light card, Bubble Card pop-up or the Settings page. Include the card version for custom cards.
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What looks wrong
+      description: A screenshot helps a lot.
+    validations:
+      required: true

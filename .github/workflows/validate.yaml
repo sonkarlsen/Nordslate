@@ -1,0 +1,31 @@
+name: Validate
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 4 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  marketplace:
+    name: Marketplace (HACS) validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Validate repository for the Marketplace
+        uses: hacs/action@main
+        with:
+          category: theme
+
+  yaml:
+    name: YAML lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint theme and examples
+        run: |
+          pip install yamllint
+          yamllint -d "{extends: relaxed, rules: {line-length: disable}}" themes examples

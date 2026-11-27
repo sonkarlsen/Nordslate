@@ -1,0 +1,4 @@
+/* Nordslate fonts as plain CSS, for use with your own web server or a dashboard stylesheet resource. Paths are relative to this file. */
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400;font-display:swap;src:url("woff2/schibsted-grotesk-latin-400-normal.woff2") format("woff2");}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:500;font-display:swap;src:url("woff2/schibsted-grotesk-latin-500-normal.woff2") format("woff2");}
+@font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:600;font-display:swap;src:url("woff2/schibsted-grotesk-latin-600-normal.woff2") format("woff2");}

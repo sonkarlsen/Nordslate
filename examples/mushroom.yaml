@@ -1,0 +1,22 @@
+# Nordslate example: Mushroom cards (install Mushroom from the Marketplace first).
+# Leave use_light_color off so lights use the theme's lamplight instead of the bulb colour.
+type: vertical-stack
+cards:
+  - type: custom:mushroom-chips-card
+    chips:
+      - type: entity
+        entity: sensor.outdoor_temperature
+      - type: entity
+        entity: lock.front_door
+  - type: custom:mushroom-light-card
+    entity: light.living_room_ceiling
+    name: Ceiling lamp
+    show_brightness_control: true
+    use_light_color: false
+  - type: custom:mushroom-climate-card
+    entity: climate.heat_pump
+    name: Heat pump
+    show_temperature_control: true
+  - type: custom:mushroom-lock-card
+    entity: lock.front_door
+    name: Front door

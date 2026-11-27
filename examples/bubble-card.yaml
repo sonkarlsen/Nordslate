@@ -1,0 +1,25 @@
+# Nordslate example: Bubble Card (install Bubble Card from the Marketplace first).
+# The theme sets bubble-light-color to lamplight, so every light glows amber when on,
+# also RGB lights. To show the bulb colour instead, remove bubble-light-color from the theme.
+type: vertical-stack
+cards:
+  - type: custom:bubble-card
+    card_type: pop-up
+    hash: "#living-room"
+    name: Living room
+    icon: mdi:sofa-outline
+  - type: custom:bubble-card
+    card_type: button
+    button_type: slider
+    entity: light.living_room_ceiling
+    name: Ceiling lamp
+  - type: custom:bubble-card
+    card_type: button
+    button_type: switch
+    entity: switch.living_room_tv
+    name: TV socket
+    icon: mdi:power-socket-eu
+  - type: custom:bubble-card
+    card_type: climate
+    entity: climate.heat_pump
+    name: Heat pump
