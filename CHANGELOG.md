@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+
+- Licence now names Nordslate contributors.
+
 ## 1.0.2
 
 - Bubble Card pop-ups now use the page background, so cards inside them no longer blend into the pop-up.
