@@ -13,7 +13,7 @@ A calm Nordic theme for Home Assistant. **Daylight** is soft, warm stone grey wi
 - Text that reaches WCAG AA contrast (4.5:1) on every background, including both ends of the background gradient.
 - State colours for lights, switches, climate, locks, covers, alarms, binary sensors, people and batteries. Heating and cooling differ in lightness as well as hue, so they stay distinct for colour-blind users.
 - Ready for the popular custom cards: [Mushroom](https://github.com/piitaya/lovelace-mushroom), [Bubble Card](https://github.com/Clooos/Bubble-Card), [mini-media-player](https://github.com/kalkih/mini-media-player), [button-card](https://github.com/custom-cards/button-card) and [card-mod](https://github.com/thomasloven/lovelace-card-mod).
-- Covers the new frontend tokens from 2025.5 to 2026.11: typography, form fields, switches, checkboxes and surfaces. You won't get white input fields in dark mode.
+- Covers the new frontend tokens from 2025.5 to 2026.11: the core colour palettes, typography, form fields, switches, checkboxes and surfaces. Built-in buttons and links use Nordslate colours instead of Home Assistant blue, and you won't get white input fields in dark mode.
 - An optional font, Schibsted Grotesk, packed into one file so it loads without internet.
 
 ## Installation
@@ -96,6 +96,12 @@ Every colour is also a CSS variable you can use in your own cards, for example `
 Built-in tile cards only colour the icon when a light is on. With card-mod installed, Nordslate fills the whole tile with lamplight, which you can see in the preview images. It applies to tile cards for `light`, `switch` and `input_boolean`, and needs no changes to your dashboards.
 
 To turn it off, remove the `card-mod-theme` and `card-mod-card` lines from `themes/nordslate.yaml`. Installing through the Marketplace overwrites your edit on the next update, so in that case copy the theme under a new name first.
+
+### Bubble Card pop-ups
+
+Nordslate gives pop-ups the page background (`bubble-pop-up-main-background-color`), so the cards inside stand out the same way they do on the dashboard. This takes priority over the `bg_color` and `bg_opacity` options of a single pop-up. To use those options instead, remove `bubble-pop-up-main-background-color` from the theme.
+
+In dark mode, Bubble Card buttons that are on use a deeper amber (`nordslate-lamplight-deep`). Bubble Card keeps the normal text colour on its fills, and light text isn't readable on the bright lamplight.
 
 ### RGB lights in Bubble Card
 

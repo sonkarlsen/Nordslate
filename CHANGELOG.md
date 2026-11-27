@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.2
+
+- Bubble Card pop-ups now use the page background, so cards inside them no longer blend into the pop-up.
+- Home Assistant's core colour palettes (primary, neutral, red, orange, yellow and green) are now set, so built-in buttons and links no longer show Home Assistant blue.
+- Bubble Card buttons that are on use a deeper amber in dark mode, so their text stays readable.
+
 ## 1.0.0
 
 First release.
