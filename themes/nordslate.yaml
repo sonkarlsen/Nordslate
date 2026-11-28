@@ -91,22 +91,6 @@ Nordslate:
   bubble-box-shadow: "none"
   bubble-border: "none"
 
-  # card-mod (optional): fills tile cards of lights, switches and input booleans with lamplight
-  # when they are on. Without card-mod these lines are ignored. Remove this block to turn it off.
-  card-mod-theme: Nordslate
-  card-mod-card: |
-    {%- set e = config.entity if (config is defined and config.entity is defined and config.entity is string) else '' -%}
-    {%- if config is defined and config.type is defined and config.type == 'tile' and e.split('.')[0] in ['light', 'switch', 'input_boolean'] and is_state(e, 'on') -%}
-    ha-card {
-      background: var(--nordslate-lamplight) !important;
-      --primary-text-color: var(--nordslate-on-lamplight);
-      --secondary-text-color: var(--nordslate-on-lamplight);
-      --ha-tile-info-primary-color: var(--nordslate-on-lamplight);
-      --ha-tile-info-secondary-color: var(--nordslate-on-lamplight);
-      --tile-color: var(--nordslate-on-lamplight);
-    }
-    {%- endif -%}
-
   modes:
     light:
       # Nordslate palette (use these in your own cards: var(--nordslate-lamplight) and so on)

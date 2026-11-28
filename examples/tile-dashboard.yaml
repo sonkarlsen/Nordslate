@@ -1,6 +1,5 @@
 # Nordslate example: a sections dashboard with only built-in cards.
 # Paste into a new dashboard (three dots > Edit > Raw configuration editor) and replace the entity IDs.
-# With card-mod installed, tile cards for lights, switches and input booleans fill with lamplight when on.
 title: Home
 views:
   - title: Home
