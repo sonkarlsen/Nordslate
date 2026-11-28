@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+
+- Tile cards no longer fill with lamplight when a light, switch or input boolean is on. The optional card-mod rule is removed, so only the icon and switch turn amber.
+
 ## 1.0.3
 
 - Licence now names Nordslate contributors.
